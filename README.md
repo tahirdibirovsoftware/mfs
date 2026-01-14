@@ -76,3 +76,4 @@ mfs/
 - Redux Toolkit
 - Webpack 5 Module Federation
 - TypeScript
+# mfs
