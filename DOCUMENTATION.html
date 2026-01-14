@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microfrontend ToDo App - Technical Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #f8f9fa;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media print {
+            body {
+                padding: 20px;
+                background: white;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+
+            pre {
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #0f0e17;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            border-bottom: 4px solid #6366f1;
+            padding-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin: 30px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #334155;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        code {
+            background: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #6366f1;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #6366f1;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.3;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        ul,
+        ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .toc {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            color: #1e293b;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            padding: 5px 0;
+        }
+
+        .toc a {
+            color: #6366f1;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .file-path {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .note {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🚀 Microfrontend ToDo App</h1>
+    <p class="subtitle">Technical Documentation - Built with Webpack Module Federation and Redux Toolkit</p>
+
+    <div class="toc">
+        <h3>📑 Table of Contents</h3>
+        <ul>
+            <li>1. <a href="#architecture">Architecture Overview</a></li>
+            <li>2. <a href="#tech-stack">Technology Stack</a></li>
+            <li>3. <a href="#structure">Project Structure</a></li>
+            <li>4. <a href="#module-federation">Module Federation Configuration</a></li>
+            <li>5. <a href="#redux">Redux State Management</a></li>
+            <li>6. <a href="#components">Components</a></li>
+            <li>7. <a href="#run">How to Run</a></li>
+        </ul>
+    </div>
+
+    <h2 id="architecture">1. Architecture Overview</h2>
+
+    <p>The application follows a <strong>microfrontend architecture</strong> where independent applications are composed
+        at runtime using Webpack Module Federation. The Shell application hosts the Redux store and dynamically loads
+        the microfrontends.</p>
+
+    <div class="diagram">
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ SHELL APPLICATION (Port 3000) │
+        │ │
+        │ ┌──────────────────────────────────────────────────────────────────┐ │
+        │ │ REDUX STORE │ │
+        │ │ ┌─────────────────────────────────────────────────────────────┐ │ │
+        │ │ │ TodoState { │ │ │
+        │ │ │ todos: Todo[] │ │ │
+        │ │ │ filter: 'all' | 'active' | 'completed' │ │ │
+        │ │ │ } │ │ │
+        │ │ └─────────────────────────────────────────────────────────────┘ │ │
+        │ └──────────────────────────────────────────────────────────────────┘ │
+        │ │ │
+        │ ┌───────────────┴───────────────┐ │
+        │ ▼ ▼ │
+        │ ┌──────────────────────────┐ ┌──────────────────────────┐ │
+        │ │ TODO FORM MFE │ │ TODO LIST MFE │ │
+        │ │ (Port 3002) │ │ (Port 3001) │ │
+        │ │ │ │ │ │
+        │ │ • Add new todos │ │ • Display todos │ │
+        │ │ • Dispatch addTodo │ │ • Toggle completion │ │
+        │ │ │ │ • Delete todos │ │
+        │ └──────────────────────────┘ └──────────────────────────┘ │
+        │ │
+        └─────────────────────────────────────────────────────────────────────────┘
+    </div>
+
+    <h3>Data Flow Diagram</h3>
+
+    <div class="diagram">
+        ┌──────────────┐ dispatch(addTodo) ┌──────────────┐
+        │ Todo Form │ ───────────────────────► │ Redux │
+        │ MFE │ │ Store │
+        └──────────────┘ └──────┬───────┘
+        │
+        state update
+        │
+        ▼
+        ┌──────────────┐
+        │ Todo List │
+        │ MFE │
+        └──────────────┘
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2 id="tech-stack">2. Technology Stack</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Technology</th>
+                <th>Version</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>UI Framework</td>
+                <td>React</td>
+                <td>18.2.0</td>
+            </tr>
+            <tr>
+                <td>State Management</td>
+                <td>Redux Toolkit</td>
+                <td>2.0.1</td>
+            </tr>
+            <tr>
+                <td>React-Redux Binding</td>
+                <td>react-redux</td>
+                <td>9.1.0</td>
+            </tr>
+            <tr>
+                <td>Module Federation</td>
+                <td>Webpack</td>
+                <td>5.89.0</td>
+            </tr>
+            <tr>
+                <td>Language</td>
+                <td>TypeScript</td>
+                <td>5.3.3</td>
+            </tr>
+            <tr>
+                <td>Dev Server</td>
+                <td>Webpack Dev Server</td>
+                <td>4.15.1</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="structure">3. Project Structure</h2>
+
+    <pre><code>mfs/
+├── package.json              # Root package with scripts
+├── README.md                 # Project documentation
+│
+├── shell/                    # HOST APPLICATION (Port 3000)
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── webpack.config.js     # Module Federation Host Config
+│   └── src/
+│       ├── index.ts          # Entry point
+│       ├── bootstrap.tsx     # Async bootstrap
+│       ├── App.tsx           # Main component
+│       ├── styles.css        # Global styles
+│       └── store/
+│           ├── store.ts      # Redux store configuration
+│           ├── todoSlice.ts  # Todo reducer and actions
+│           └── types.ts      # TypeScript interfaces
+│
+├── mfe-todo-list/            # TODO LIST MICROFRONTEND (Port 3001)
+│   ├── webpack.config.js     # Module Federation Remote Config
+│   └── src/
+│       ├── TodoList.tsx      # Exposed component
+│       └── styles.css
+│
+└── mfe-todo-form/            # TODO FORM MICROFRONTEND (Port 3002)
+    ├── webpack.config.js     # Module Federation Remote Config
+    └── src/
+        ├── TodoForm.tsx      # Exposed component
+        └── styles.css</code></pre>
+
+    <div class="page-break"></div>
+
+    <h2 id="module-federation">4. Module Federation Configuration</h2>
+
+    <h3>Shell (Host) Configuration</h3>
+    <div class="file-path">📁 shell/webpack.config.js</div>
+
+    <pre><code>const { ModuleFederationPlugin } = require('webpack').container;
+
+module.exports = {
+  plugins: [
+    new ModuleFederationPlugin({
+      name: 'shell',
+      remotes: {
+        // Remote MFEs loaded at runtime
+        todoList: 'todoList@http://localhost:3001/remoteEntry.js',
+        todoForm: 'todoForm@http://localhost:3002/remoteEntry.js',
+      },
+      shared: {
+        // Shared dependencies (singletons)
+        react: { singleton: true, requiredVersion: '^18.2.0' },
+        'react-dom': { singleton: true, requiredVersion: '^18.2.0' },
+        'react-redux': { singleton: true, requiredVersion: '^9.1.0' },
+        '@reduxjs/toolkit': { singleton: true, requiredVersion: '^2.0.1' },
+      },
+    }),
+  ],
+};</code></pre>
+
+    <h3>Remote (MFE) Configuration</h3>
+    <div class="file-path">📁 mfe-todo-list/webpack.config.js</div>
+
+    <pre><code>const { ModuleFederationPlugin } = require('webpack').container;
+
+module.exports = {
+  plugins: [
+    new ModuleFederationPlugin({
+      name: 'todoList',                    // Unique name
+      filename: 'remoteEntry.js',          // Entry file for host
+      exposes: {
+        './TodoList': './src/TodoList',    // Exposed module
+      },
+      shared: {
+        react: { singleton: true },
+        'react-dom': { singleton: true },
+        'react-redux': { singleton: true },
+        '@reduxjs/toolkit': { singleton: true },
+      },
+    }),
+  ],
+};</code></pre>
+
+    <div class="note">
+        <strong>💡 Why Async Bootstrap?</strong><br>
+        Module Federation requires an async boundary to negotiate shared dependencies before the app loads.
+    </div>
+
+    <div class="file-path">📁 shell/src/index.ts</div>
+    <pre><code>import('./bootstrap');  // Dynamic import creates async boundary</code></pre>
+
+    <div class="page-break"></div>
+
+    <h2 id="redux">5. Redux State Management</h2>
+
+    <h3>State Shape</h3>
+    <div class="file-path">📁 shell/src/store/types.ts</div>
+
+    <pre><code>interface Todo {
+  id: string;          // Unique identifier (UUID)
+  text: string;        // Todo text content
+  completed: boolean;  // Completion status
+  createdAt: number;   // Timestamp
+}
+
+interface TodoState {
+  todos: Todo[];
+  filter: 'all' | 'active' | 'completed';
+}</code></pre>
+
+    <h3>Redux Slice</h3>
+    <div class="file-path">📁 shell/src/store/todoSlice.ts</div>
+
+    <pre><code>import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+
+export const todoSlice = createSlice({
+  name: 'todos',
+  initialState: { todos: [], filter: 'all' },
+  reducers: {
+    addTodo: (state, action: PayloadAction&lt;string&gt;) => {
+      state.todos.push({
+        id: crypto.randomUUID(),
+        text: action.payload,
+        completed: false,
+        createdAt: Date.now(),
+      });
+    },
+    
+    toggleTodo: (state, action: PayloadAction&lt;string&gt;) => {
+      const todo = state.todos.find((t) => t.id === action.payload);
+      if (todo) todo.completed = !todo.completed;
+    },
+    
+    deleteTodo: (state, action: PayloadAction&lt;string&gt;) => {
+      state.todos = state.todos.filter((t) => t.id !== action.payload);
+    },
+    
+    setFilter: (state, action: PayloadAction&lt;'all' | 'active' | 'completed'&gt;) => {
+      state.filter = action.payload;
+    },
+    
+    clearCompleted: (state) => {
+      state.todos = state.todos.filter((t) => !t.completed);
+    },
+  },
+});
+
+export const { addTodo, toggleTodo, deleteTodo, setFilter, clearCompleted } = todoSlice.actions;</code></pre>
+
+    <div class="page-break"></div>
+
+    <h2 id="components">6. Components</h2>
+
+    <h3>TodoForm Component</h3>
+    <div class="file-path">📁 mfe-todo-form/src/TodoForm.tsx</div>
+
+    <pre><code>import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+
+const addTodo = (text: string) => ({ type: 'todos/addTodo', payload: text });
+
+const TodoForm: React.FC = () => {
+  const [text, setText] = useState('');
+  const dispatch = useDispatch();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (text.trim()) {
+      dispatch(addTodo(text.trim()));
+      setText('');
+    }
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input
+        type="text"
+        placeholder="What needs to be done?"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      /&gt;
+      &lt;button type="submit"&gt;Add&lt;/button&gt;
+    &lt;/form&gt;
+  );
+};
+
+export default TodoForm;</code></pre>
+
+    <h3>TodoList Component</h3>
+    <div class="file-path">📁 mfe-todo-list/src/TodoList.tsx</div>
+
+    <pre><code>import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+
+const toggleTodo = (id: string) => ({ type: 'todos/toggleTodo', payload: id });
+const deleteTodo = (id: string) => ({ type: 'todos/deleteTodo', payload: id });
+
+const TodoList: React.FC = () => {
+  const { todos, filter } = useSelector((state: RootState) => state.todos);
+  const dispatch = useDispatch();
+
+  const filteredTodos = todos.filter((todo) => {
+    if (filter === 'active') return !todo.completed;
+    if (filter === 'completed') return todo.completed;
+    return true;
+  });
+
+  return (
+    &lt;div&gt;
+      {filteredTodos.map((todo) => (
+        &lt;div key={todo.id}&gt;
+          &lt;input
+            type="checkbox"
+            checked={todo.completed}
+            onChange={() => dispatch(toggleTodo(todo.id))}
+          /&gt;
+          &lt;span&gt;{todo.text}&lt;/span&gt;
+          &lt;button onClick={() => dispatch(deleteTodo(todo.id))}&gt;Delete&lt;/button&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};
+
+export default TodoList;</code></pre>
+
+    <div class="page-break"></div>
+
+    <h2 id="run">7. How to Run</h2>
+
+    <div class="highlight-box">
+        <h3>🚀 Quick Start</h3>
+        <pre style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 5px; margin-top: 10px;">
+# Navigate to project
+cd /home/tahirdibirov/Desktop/Lab/mfs
+
+# Install dependencies (first time)
+npm install && npm run install:all
+
+# Start all apps
+npm start
+
+# Open http://localhost:3000</pre>
+    </div>
+
+    <h3>Available Scripts</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Script</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>npm start</code></td>
+                <td>Start all apps concurrently</td>
+            </tr>
+            <tr>
+                <td><code>npm run start:shell</code></td>
+                <td>Start only shell app (port 3000)</td>
+            </tr>
+            <tr>
+                <td><code>npm run start:list</code></td>
+                <td>Start only todo list MFE (port 3001)</td>
+            </tr>
+            <tr>
+                <td><code>npm run start:form</code></td>
+                <td>Start only todo form MFE (port 3002)</td>
+            </tr>
+            <tr>
+                <td><code>npm run install:all</code></td>
+                <td>Install dependencies for all apps</td>
+            </tr>
+            <tr>
+                <td><code>npm run build:all</code></td>
+                <td>Build all apps for production</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Key Concepts</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Concept</th>
+                <th>Benefit</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Microfrontends</td>
+                <td>Independent deployment, team autonomy, scalability</td>
+            </tr>
+            <tr>
+                <td>Module Federation</td>
+                <td>Runtime composition, shared dependencies</td>
+            </tr>
+            <tr>
+                <td>Redux Shared State</td>
+                <td>Single source of truth across MFEs</td>
+            </tr>
+            <tr>
+                <td>Singleton Pattern</td>
+                <td>One React/Redux instance across all MFEs</td>
+            </tr>
+            <tr>
+                <td>Lazy Loading</td>
+                <td>MFEs loaded on demand for better performance</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <footer>
+        <p><strong>Microfrontend ToDo App Documentation</strong></p>
+        <p>Generated on January 14, 2026</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">To save as PDF: Press <kbd>Ctrl+P</kbd> and select "Save as PDF"
+        </p>
+    </footer>
+
+</body>
+
+</html>

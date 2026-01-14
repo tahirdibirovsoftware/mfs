@@ -1,0 +1,16 @@
+{
+    "name": "mfs-todo-app",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "install:all": "npm install --prefix shell && npm install --prefix mfe-todo-list && npm install --prefix mfe-todo-form",
+        "start:shell": "npm start --prefix shell",
+        "start:list": "npm start --prefix mfe-todo-list",
+        "start:form": "npm start --prefix mfe-todo-form",
+        "start": "concurrently \"npm run start:list\" \"npm run start:form\" \"npm run start:shell\"",
+        "build:all": "npm run build --prefix shell && npm run build --prefix mfe-todo-list && npm run build --prefix mfe-todo-form"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}

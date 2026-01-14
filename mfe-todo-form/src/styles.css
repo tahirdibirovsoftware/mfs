@@ -1,0 +1,76 @@
+.todo-form {
+    width: 100%;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.todo-input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    background: #334155;
+    border: 2px solid #475569;
+    border-radius: 12px;
+    color: #f1f5f9;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.todo-input::placeholder {
+    color: #64748b;
+}
+
+.todo-input:focus {
+    border-color: #6366f1;
+    background: #3b4861;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.todo-submit {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.todo-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.5);
+}
+
+.todo-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.todo-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.todo-submit svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 480px) {
+    .input-wrapper {
+        flex-direction: column;
+    }
+
+    .todo-submit {
+        justify-content: center;
+    }
+}
